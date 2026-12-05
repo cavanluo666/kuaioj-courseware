@@ -1,0 +1,10 @@
+# 只发布站点内容，其余不进仓库
+/scripts/
+/tools/
+/serve/
+/test/
+/pptx/
+/node_modules/
+*.log
+*.part
+__pycache__/

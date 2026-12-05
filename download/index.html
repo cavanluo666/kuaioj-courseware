@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUAIOJ 课件库</title>
+<meta name="description" content="KUAIOJ 课件库：语言基础、数据结构、数学基础，共 59 个课件。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232b7fbf'/><text y='72' x='50' font-size='62' text-anchor='middle' fill='white' font-family='sans-serif'>K</text></svg>">
+<style>
+:root{
+  --blue:#2b7fbf; --blue-d:#1f5f96; --bg:#f6f8fa; --card:#fff;
+  --line:#e3e8ee; --text:#1f2933; --muted:#6b7785; --hover:#f0f7fd;
+}
+[data-theme="dark"]{
+  --blue:#4aa3df; --blue-d:#2b7fbf; --bg:#12161c; --card:#1a2029;
+  --line:#2a3340; --text:#e6edf3; --muted:#8b98a8; --hover:#222c38;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;
+  padding:34px 24px 30px}
+.hd{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;
+  align-items:flex-start;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:26px;font-weight:650;letter-spacing:.3px}
+header p{margin:0;opacity:.88;font-size:14px}
+.theme-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:14px;
+  transition:background .15s;white-space:nowrap}
+.theme-btn:hover{background:rgba(255,255,255,.26)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);
+  padding:16px 0 12px;margin-bottom:6px;border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.toolbar.stuck{border-bottom-color:var(--line)}
+.search{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:15px;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,127,191,.14)}
+.filters{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:18px;padding:6px 14px;font-size:13.5px;cursor:pointer;
+  transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.count{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.subject{margin-top:26px}
+.subject h2{font-size:19px;margin:0 0 12px;color:var(--blue);
+  display:flex;align-items:center;gap:8px}
+.subject h2 .num{font-size:13px;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:6px;padding:13px 15px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);
+  text-decoration:none;color:var(--text);transition:all .16s}
+.card:hover{border-color:var(--blue);background:var(--hover);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.card .t{font-size:14.5px;font-weight:500;line-height:1.45}
+.card .m{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.card mark{background:rgba(255,209,102,.55);color:inherit;border-radius:3px;padding:0 1px}
+[data-theme="dark"] .card mark{background:rgba(255,209,102,.3)}
+.empty{text-align:center;padding:70px 20px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 20px 40px;
+  border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:600px){
+  header{padding:24px 18px} header h1{font-size:21px}
+  .wrap{padding:0 16px 48px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div>
+      <h1>KUAIOJ 课件库</h1>
+      <p>59 个课件 · 3 个科目 · 355.3 MB · 完全离线可用</p>
+    </div>
+    <button class="theme-btn" id="theme" type="button">🌙 深色</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar" id="toolbar">
+    <input class="search" id="q" type="search" placeholder="搜索课件标题或章节…" autocomplete="off" spellcheck="false">
+    <div class="filters" id="filters"></div>
+  </div>
+  <main id="list"></main>
+  <div class="empty" id="empty" hidden>没有匹配的课件</div>
+</div>
+
+<footer>KUAIOJ 课件库 · 数据来源于在线判题平台课件中心</footer>
+
+<script>
+const DATA = [{"t": "1.1 常量与变量", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_1/index.html", "n": 29, "k": "lang1_1"}, {"t": "1.2 整型与实型", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_2/index.html", "n": 24, "k": "lang1_2"}, {"t": "1.3 字符型、布尔型与类型转换", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_3/index.html", "n": 26, "k": "lang1_3"}, {"t": "1.4 输出与输入", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_4/index.html", "n": 32, "k": "lang1_4"}, {"t": "1.5 表达式、运算符与数学库", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_5/index.html", "n": 30, "k": "lang1_5"}, {"t": "1.6 程序调试与文件操作", "c": "第一章 顺序结构", "s": "language", "st": "语言基础", "p": "language/lang1_6/index.html", "n": 32, "k": "lang1_6"}, {"t": "2.1 if语句", "c": "第二章 分支结构", "s": "language", "st": "语言基础", "p": "language/lang2_1/index.html", "n": 28, "k": "lang2_1"}, {"t": "2.2 switch-case与条件运算符", "c": "第二章 分支结构", "s": "language", "st": "语言基础", "p": "language/lang2_2/index.html", "n": 34, "k": "lang2_2"}, {"t": "3.1 for语句", "c": "第三章 循环结构", "s": "language", "st": "语言基础", "p": "language/lang3_1/index.html", "n": 36, "k": "lang3_1"}, {"t": "3.2 while与do-while语句", "c": "第三章 循环结构", "s": "language", "st": "语言基础", "p": "language/lang3_2/index.html", "n": 23, "k": "lang3_2"}, {"t": "3.3 多重循环", "c": "第三章 循环结构", "s": "language", "st": "语言基础", "p": "language/lang3_3/index.html", "n": 24, "k": "lang3_3"}, {"t": "4.1 一维数组", "c": "第四章 数组类型", "s": "language", "st": "语言基础", "p": "language/lang4_1/index.html", "n": 48, "k": "lang4_1"}, {"t": "4.2 多维数组", "c": "第四章 数组类型", "s": "language", "st": "语言基础", "p": "language/lang4_2/index.html", "n": 26, "k": "lang4_2"}, {"t": "5.1 字符数组 char[ ]", "c": "第五章 字符数组", "s": "language", "st": "语言基础", "p": "language/lang5_1/index.html", "n": 30, "k": "lang5_1"}, {"t": "5.2 字符串 string", "c": "第五章 字符数组", "s": "language", "st": "语言基础", "p": "language/lang5_2/index.html", "n": 32, "k": "lang5_2"}, {"t": "6.1 函数", "c": "第六章 函数章节", "s": "language", "st": "语言基础", "p": "language/lang6_1/index.html", "n": 30, "k": "lang6_1"}, {"t": "6.2 递归", "c": "第六章 函数章节", "s": "language", "st": "语言基础", "p": "language/lang6_2/index.html", "n": 30, "k": "lang6_2"}, {"t": "7.1 结构体", "c": "第七章 派生类型", "s": "language", "st": "语言基础", "p": "language/lang7_1/index.html", "n": 24, "k": "lang7_1"}, {"t": "7.2 指针", "c": "第七章 派生类型", "s": "language", "st": "语言基础", "p": "language/lang7_2/index.html", "n": 14, "k": "lang7_2"}, {"t": "8.1 时间与空间复杂度", "c": "第八章 理论知识", "s": "language", "st": "语言基础", "p": "language/lang8_1/index.html", "n": 47, "k": "lang8_1"}, {"t": "8.2 进制转换与信息编码", "c": "第八章 理论知识", "s": "language", "st": "语言基础", "p": "language/lmwvj637b/index.html", "n": 48, "k": "lmwvj637b"}, {"t": "8.3 逻辑与位运算", "c": "第八章 理论知识", "s": "language", "st": "语言基础", "p": "language/lmwvj7c5o/index.html", "n": 52, "k": "lmwvj7c5o"}, {"t": "8.4 计算机系统", "c": "第八章 理论知识", "s": "language", "st": "语言基础", "p": "language/lmwvj8fpt/index.html", "n": 30, "k": "lmwvj8fpt"}, {"t": "8.5 计算机网络", "c": "第八章 理论知识", "s": "language", "st": "语言基础", "p": "language/lmwvj8k6x/index.html", "n": 12, "k": "lmwvj8k6x"}, {"t": "1.3 数论基础", "c": "数学基础（普及）", "s": "math", "st": "数学基础", "p": "math/math1_3/index.html", "n": 0, "k": "math1_3"}, {"t": "1.1 顺序表", "c": "普及 1 线性结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_01/index.html", "n": 27, "k": "ds1_01"}, {"t": "1.2 链表", "c": "普及 1 线性结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_02/index.html", "n": 38, "k": "ds1_02"}, {"t": "1.3 栈", "c": "普及 1 线性结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_03/index.html", "n": 28, "k": "ds1_03"}, {"t": "1.4 队列", "c": "普及 1 线性结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_04/index.html", "n": 30, "k": "ds1_04"}, {"t": "2.1 前缀和与差分", "c": "普及 2 序列优化与哈希", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_05/index.html", "n": 54, "k": "ds1_05"}, {"t": "2.2 哈希表", "c": "普及 2 序列优化与哈希", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_06/index.html", "n": 46, "k": "ds1_06"}, {"t": "3.1 树与二叉树", "c": "普及 3 树形结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_07/index.html", "n": 78, "k": "ds1_07"}, {"t": "3.2 二叉堆", "c": "普及 3 树形结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_09/index.html", "n": 30, "k": "ds1_09"}, {"t": "3.3 哈夫曼树", "c": "普及 3 树形结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_10/index.html", "n": 16, "k": "ds1_10"}, {"t": "3.4 表达式树", "c": "普及 3 树形结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_11/index.html", "n": 13, "k": "ds1_11"}, {"t": "3.5 二叉搜索树", "c": "普及 3 树形结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_12/index.html", "n": 25, "k": "ds1_12"}, {"t": "4.1 图论基础", "c": "普及 4 图论基础", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_08/index.html", "n": 52, "k": "ds1_08"}, {"t": "4.2 无向图与无根树", "c": "普及 4 图论基础", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_13/index.html", "n": 19, "k": "ds1_13"}, {"t": "4.3 有向图与拓扑排序", "c": "普及 4 图论基础", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_14/index.html", "n": 24, "k": "ds1_14"}, {"t": "5.1 反图与补图", "c": "普及 5 图论建模", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_15/index.html", "n": 28, "k": "ds1_15"}, {"t": "5.3 分层图", "c": "普及 5 图论建模", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds1_16/index.html", "n": 16, "k": "ds1_16"}, {"t": "1.1 离散化", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_01/index.html", "n": 49, "k": "ds2_01"}, {"t": "1.2 单调栈", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_02/index.html", "n": 42, "k": "ds2_02"}, {"t": "1.3 单调队列", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_03/index.html", "n": 39, "k": "ds2_03"}, {"t": "1.4 ST 表", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_04/index.html", "n": 42, "k": "ds2_04"}, {"t": "1.5 树状数组", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_05/index.html", "n": 48, "k": "ds2_05"}, {"t": "1.6 线段树", "c": "提高 1 序列结构", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_06/index.html", "n": 62, "k": "ds2_06"}, {"t": "2.1 树上倍增", "c": "提高 2 树上算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_07/index.html", "n": 29, "k": "ds2_07"}, {"t": "2.2 DFS 序与欧拉序", "c": "提高 2 树上算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_09/index.html", "n": 15, "k": "ds2_09"}, {"t": "2.3 树上前缀和与差分", "c": "提高 2 树上算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_08/index.html", "n": 25, "k": "ds2_08"}, {"t": "2.4 启发式合并", "c": "提高 2 树上算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_10/index.html", "n": 6, "k": "ds2_10"}, {"t": "4.1 并查集", "c": "提高 4 图论算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_11/index.html", "n": 44, "k": "ds2_11"}, {"t": "4.2 生成树", "c": "提高 4 图论算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_12/index.html", "n": 46, "k": "ds2_12"}, {"t": "4.3 最短路", "c": "提高 4 图论算法", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_13/index.html", "n": 74, "k": "ds2_13"}, {"t": "5.1 二分图", "c": "提高 5 图论进阶", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_14/index.html", "n": 14, "k": "ds2_14"}, {"t": "5.2 欧拉图", "c": "提高 5 图论进阶", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_15/index.html", "n": 16, "k": "ds2_15"}, {"t": "5.3 有向图的强连通分量", "c": "提高 5 图论进阶", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_16/index.html", "n": 16, "k": "ds2_16"}, {"t": "5.4 无向图的连通分量", "c": "提高 5 图论进阶", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_17/index.html", "n": 29, "k": "ds2_17"}, {"t": "5.5 最小环、置换环和基环树", "c": "提高 5 图论进阶", "s": "data-structure", "st": "数据结构", "p": "data-structure/ds2_18/index.html", "n": 3, "k": "ds2_18"}];
+const SUBJ = [{"k": "language", "t": "语言基础", "n": 24}, {"k": "math", "t": "数学基础", "n": 1}, {"k": "data-structure", "t": "数据结构", "n": 34}];
+
+const $q = document.getElementById('q');
+const $list = document.getElementById('list');
+const $empty = document.getElementById('empty');
+const $filters = document.getElementById('filters');
+const $toolbar = document.getElementById('toolbar');
+
+let activeSubj = null;
+let lastFocus = null;
+
+// 主题
+const $theme = document.getElementById('theme');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $theme.textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  try { localStorage.setItem('kq-theme', t); } catch (e) {}
+}
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('kq-theme') || 'light'; } catch (e) {}
+applyTheme(savedTheme);
+$theme.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+// 科目筛选
+function buildFilters() {
+  const all = document.createElement('button');
+  all.className = 'chip on';
+  all.textContent = '全部';
+  all.dataset.subj = '';
+  $filters.appendChild(all);
+
+  SUBJ.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.subj = s.k;
+    b.textContent = s.t;
+    $filters.appendChild(b);
+  });
+
+  const cnt = document.createElement('span');
+  cnt.className = 'count';
+  cnt.id = 'cnt';
+  $filters.appendChild(cnt);
+
+  $filters.addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    activeSubj = btn.dataset.subj || null;
+    $filters.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === btn));
+    render();
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function hl(text, kw) {
+  if (!kw) return esc(text);
+  const i = text.toLowerCase().indexOf(kw.toLowerCase());
+  if (i < 0) return esc(text);
+  return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + kw.length)) + '</mark>' + esc(text.slice(i + kw.length));
+}
+
+function render() {
+  const kw = $q.value.trim();
+  const kwl = kw.toLowerCase();
+  const rows = DATA.filter(d => {
+    if (activeSubj && d.s !== activeSubj) return false;
+    if (!kwl) return true;
+    return d.t.toLowerCase().includes(kwl) || d.c.toLowerCase().includes(kwl);
+  });
+
+  const cnt = document.getElementById('cnt');
+  if (cnt) cnt.textContent = rows.length + ' / ' + DATA.length;
+
+  $empty.hidden = rows.length > 0;
+  if (!rows.length) { $list.innerHTML = ''; return; }
+
+  // 按科目分组
+  const order = SUBJ.map(s => s.k);
+  const bySubj = {};
+  rows.forEach(r => { (bySubj[r.s] = bySubj[r.s] || []).push(r); });
+
+  let out = '';
+  order.forEach(sk => {
+    const arr = bySubj[sk];
+    if (!arr || !arr.length) return;
+    const st = SUBJ.find(s => s.k === sk);
+    out += '<section class="subject"><h2>' + esc(st.t) +
+           ' <span class="num">' + arr.length + ' 个</span></h2><div class="grid">';
+    arr.forEach(d => {
+      out += '<a class="card" href="' + esc(d.p) + '">' +
+             '<div class="t">' + hl(d.t, kw) + '</div>' +
+             '<div class="m"><span>' + hl(d.c, kw) + '</span>' +
+             '<span>' + d.n + ' 页</span></div></a>';
+    });
+    out += '</div></section>';
+  });
+  $list.innerHTML = out;
+}
+
+// 粘性工具栏阴影
+const io = new IntersectionObserver(
+  ([e]) => $toolbar.classList.toggle('stuck', e.intersectionRatio < 1),
+  {threshold: [1]}
+);
+io.observe($toolbar);
+
+// 快捷键：/ 聚焦搜索，Esc 清空
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $q) {
+    e.preventDefault(); $q.focus(); $q.select();
+  } else if (e.key === 'Escape' && document.activeElement === $q) {
+    $q.value = ''; render(); $q.blur();
+  }
+});
+
+$q.addEventListener('input', render);
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
