@@ -1,0 +1,12 @@
+(function(){var loadHandler=window['sl_{A1FF177E-C47D-4148-9900-5E715302AEA2}'];loadHandler&&loadHandler(36, '<div id="spr0_19aeb8c8"><div id="spr1_19aeb8c8" class="kern slide"><img id="img4_19aeb8c8" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_19aeb8c8"><img id="img0_19aeb8c8" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_19aeb8c8" style="left:0px;top:67.075px;"><img id="img1_19aeb8c8" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_19aeb8c8" style="left:0.477px;top:722.568px;"><img id="img2_19aeb8c8" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_19aeb8c8" class="kern slide"><div id="spr6_19aeb8c8" style="left:40.562px;top:2.878px;"><div style="width:0px;"><span id="txt0_19aeb8c8" class="nokern" data-width="82.986664" style="left:11.197px;top:-16.846px;">GCD</span></div><div style="width:0px;"><span id="txt1_19aeb8c8" class="nokern" data-width="82.986664" style="left:9.6px;top:-18.443px;">GCD</span></div></div><div id="svg0_19aeb8c8" style="left:23.796px;top:58.525px;"><svg width="1233" height="638" viewBox="-1.5 -1.5 1233 638"><path fill="#ffffff" stroke="#2f5597" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="12,9" d="M1.5,1.5 h1226.408 v631.07 h-1226.408 Z"/></svg></div><div id="spr7_19aeb8c8" style="left:36.75px;top:69px;"><img id="img3_19aeb8c8" src="data/img137.png" width="1205.25" height="612" alt="	题目要求  gcd    𝑙 𝑥  ,  𝑙+1 𝑥  ,⋯,  𝑟 𝑥    ，那我们可以写一个 for 循环，从 l 枚举到 r，把每一个数除以 x 向下取整，然后依次和上一个数的结果求 gcd。 时间复杂度为 𝑂 𝑇× 𝑟−𝑙   必然会超时 TLE。\
+	进一步优化：\
+	观察一下   𝑖 𝑥   这个式子。会发现，除以 x 之后的结果存在大量连续的重复数字！由于求 gcd 时，重复的数字对结果没有任何影响，例如：  gcd  2,2  =2。我们完全没必要一个个去遍历 i。可以求出 𝐴=  𝑙 𝑥   与 𝐵=  𝑟 𝑥   然后枚举之间的全部整数，求  gcd  𝐴,𝐴+1,…,𝐵  。 时间复杂度为 𝑂 𝑇× 𝑟−𝑙 𝑥    依然会超时 TLE。\
+	满分思路：\
+	在第二步中，我们已经把原问题彻底转化为了：求从 A 到 B 一段连续自然数的最大公约数。\
+现在我们分析序列 𝐴, 𝐴+1, 𝐴+2, ⋯, 𝐵，寻找突破口。\
+	这涉及到 gcd 的一个数学性质：相邻的两个自然数，互质！（即  gcd  𝐴,𝐴+1  =1）\
+	此时，只需要判断 𝐴=  𝑙 𝑥   与 𝐵=  𝑟 𝑥   的关系即可。\
+	1. 如果 A = B：说明序列里只有一个数（比如 l 和 r 非常接近，被 x 一除落在了同一个区间），那最大公约数显然就是 A 本身。\
+	2. 如果 𝐴 ≠𝐵：既然不相等，那从 A 到 B 这个连续序列里，必定至少存在两个相邻的数（也就是 A 和 A+1）。既然存在这两个互质的数，不管后面还有几万个数，它们的最大公约数绝对只能是 1。\
+	满分思路的时间复杂度为 𝑂(𝑇)，能够通过本题。\
+"/></div></div></div>', '{"s":[]}');})();

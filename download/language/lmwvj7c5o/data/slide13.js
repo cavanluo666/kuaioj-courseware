@@ -1,0 +1,10 @@
+(function(){var loadHandler=window['sl_{409D9206-0AFA-4618-95E7-26DA6AAB3601}'];loadHandler&&loadHandler(12, '<div id="spr0_19b310b9"><div id="spr1_19b310b9" class="kern slide"><img id="img6_19b310b9" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_19b310b9"><img id="img0_19b310b9" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_19b310b9" style="left:0px;top:67.075px;"><img id="img1_19b310b9" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_19b310b9" style="left:0.477px;top:722.568px;"><img id="img2_19b310b9" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_19b310b9" class="kern slide"><div id="spr6_19b310b9" style="left:32.425px;top:11.329px;"><div style="width:0px;"><span id="txt0_19b310b9" class="nokern" data-width="96.000000" style="left:11.336px;top:-19.612px;">练习</span></div><div style="width:0px;"><span id="txt1_19b310b9" class="nokern" data-width="96.000000" style="left:9.6px;top:-21.348px;">练习</span></div></div><div id="spr7_19b310b9" style="left:45px;top:512.25px;"><img id="img3_19b310b9" src="data/img25.png" width="1014.75" height="129.75" alt="3. 设 A=B=true，C=D=false，以下逻辑运算表达式为真的有 ( )\
+A. (A∧B)∨(C∧D∨A)           		B. ((A∧B)∨C)∧D\
+C. A∧(B∨C∨D)∨D             		D. A∧(D∨C)∧B\
+"/></div><div id="spr8_19b310b9" style="left:45px;top:111px;"><img id="img4_19b310b9" src="data/img26.png" width="893.25" height="107.25" alt="1. ¬A ˄ B 为真 则 ( )。\
+A. A 真  B 假					B. A 真  B 真\
+C. A 假  B 假					D. A 假  B 真\
+"/></div><div id="spr9_19b310b9" style="left:45px;top:305.25px;"><img id="img5_19b310b9" src="data/img27.png" width="893.25" height="106.5" alt="2. A ˅ ¬B 为假 则 ( )。\
+A. A 真  B 假					B. A 真  B 真\
+C. A 假  B 假					D. A 假  B 真\
+"/></div></div></div>', '{"s":[]}');})();
