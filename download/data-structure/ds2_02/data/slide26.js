@@ -1,0 +1,14 @@
+(function(){var loadHandler=window['sl_{DC2BF53C-9B08-43A2-9DB1-222E38D43802}'];loadHandler&&loadHandler(25, '<div id="spr0_d94f97"><div id="spr1_d94f97" class="kern slide"><img id="img8_d94f97" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_d94f97"><img id="img0_d94f97" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_d94f97" style="left:0px;top:49.527px;"><img id="img1_d94f97" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_d94f97" style="left:0.477px;top:722.568px;"><img id="img2_d94f97" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_d94f97" class="kern slide"><div id="spr6_d94f97" style="left:25.278px;top:-4.431px;"><div style="width:0px;"><span id="txt0_d94f97" class="nokern" data-width="240.000000" style="left:11.336px;top:-19.612px;">区间最值差</span></div><div style="width:0px;"><span id="txt1_d94f97" class="nokern" data-width="240.000000" style="left:9.6px;top:-21.348px;">区间最值差</span></div></div><div id="spr7_d94f97" style="left:32.25px;top:58.5px;"><img id="img3_d94f97" src="data/img45.png" width="1223.25" height="405" alt="	考虑将原式变形，把求“每个区间极差的和”拆分为求“所有区间最大值的和”减去“所有区间最小值的和”：\
+ 𝑖=1 𝑛  𝑗=𝑖 𝑛    max 𝑖≤𝑘≤𝑗   𝑎 𝑘  −  min 𝑖≤𝑘≤𝑗   𝑎 𝑘     = 𝑖=1 𝑛  𝑗=𝑖 𝑛   max 𝑖≤𝑘≤𝑗   𝑎 𝑘    − 𝑖=1 𝑛  𝑗=𝑖 𝑛   min 𝑖≤𝑘≤𝑗   𝑎 𝑘    \
+	若直接枚举区间的左右端点 l 和 r，再扫描求最值，时间复杂度为 𝑂  𝑁 3  ，在数据量大时必然超时（TLE）。\
+	满分思路：	\
+	我们需要把思维从“枚举区间”转换为“计算元素的贡献”。\
+	对于数组中的任意元素  𝑎 𝑖 ，我们需要弄清楚： 𝑎 𝑖  作为最大值（或最小值），出现在了多少个不同的区间中并算出这个区间数量， 𝑎 𝑖  对最大值总和的贡献就是：区间数量 × 𝑎 𝑖 。\
+	对于第 i 个元素  𝑎 𝑖 ，如果我们要找到以它为最大值的所有区间，我们需要向左和向右找到以它为最值的“范围”边界：\
+	左边界  𝐿 𝑖 ：上一个大于当前数的位置。\
+	右边界  𝑅 𝑖 ：下一个大于等于当前数的位置。\
+	在这个范围内   𝐿 𝑖 +1, 𝑅 𝑖 −1 ，任何包含  𝑎 𝑖  的子区间，其最大值都是  𝑎 𝑖 。根据乘法原理，包含  𝑎 𝑖  的区间总数为： 𝑖− 𝐿 𝑖  ×  𝑅 𝑖 −𝑖 ，其中  𝑖− 𝐿 𝑖   是左侧可以选择的端点数，  𝑅 𝑖 −𝑖  是右侧可以选择的端点数。所以， 𝑎 𝑖  作为最大值的贡献为：  𝑅 𝑖 −𝑖 × 𝑖− 𝐿 𝑖  × 𝑎 𝑖 。\
+	需要注意，若左右边界都寻找“严格大于”当前元素的位置，会导致重复计算。举个例子：数组 [2, 2]。 如果左右边界都寻找“严格大于”当前元素的数：左边的 2 认为：区间 [2, 2] 的最大值是我。右边的 2 也认为：区间 [2, 2] 的最大值是我。导致区间 [2, 2] 的贡献被重复计算了两次。若规定“当区间内有多个相同的最大值时，只认其中一个”（例如只认最左边的那个）就可避免重复计算贡献。\
+"/></div><div id="spr8_d94f97" style="left:167.51px;top:459.783px;"><img id="img4_d94f97" src="data/img46.png" width="280.5" height="200.25" alt="" style="left:0.03px;top:-0.104px;"/></div><div id="spr9_d94f97" style="left:798.607px;top:460.171px;"><img id="img5_d94f97" src="data/img47.png" width="273.75" height="199.5" alt="" style="left:-0.134px;top:0.032px;"/></div><div id="spr10_d94f97" style="left:95.25px;top:660.75px;"><img id="img6_d94f97" src="data/img48.png" width="425.25" height="22.5" alt="以  𝑎 3  为最大值的区间有 (3−1)×(6−3) 种\
+"/></div><div id="spr11_d94f97" style="left:729px;top:660.75px;"><img id="img7_d94f97" src="data/img49.png" width="426" height="22.5" alt="以  𝑎 6  为最大值的区间有  6−1 × 8−6  种\
+"/></div></div></div>', '{"s":[]}');})();

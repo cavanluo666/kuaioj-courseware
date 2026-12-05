@@ -1,0 +1,17 @@
+(function(){var loadHandler=window['sl_{E5D0E164-BA57-42A9-BC36-283AE0DE64C1}'];loadHandler&&loadHandler(29, '<div id="spr0_d68490"><div id="spr1_d68490" class="kern slide"><img id="img5_d68490" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_d68490"><img id="img0_d68490" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_d68490" style="left:0px;top:49.954px;"><img id="img1_d68490" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_d68490" style="left:0.477px;top:722.568px;"><img id="img2_d68490" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_d68490" class="kern slide"><div id="spr6_d68490" style="left:34.218px;top:-7.716px;"><div style="width:0px;"><span id="txt0_d68490" class="nokern" data-width="291.071991" style="left:11.197px;top:9.018px;">[USACO20DEC]</span></div><div style="width:0px;"><span id="txt1_d68490" class="nokern" data-width="170.666672" style="left:303.03px;top:9.018px;">矩形牧场</span></div><div style="width:0px;"><span id="txt2_d68490" class="nokern" data-width="291.071991" style="left:9.6px;top:7.421px;">[USACO20DEC]</span></div><div style="width:0px;"><span id="txt3_d68490" class="nokern" data-width="170.666672" style="left:301.433px;top:7.421px;">矩形牧场</span></div></div><div id="svg0_d68490" style="left:12.209px;top:50.678px;"><svg width="1256" height="428" viewBox="-1.5 -1.5 1256 428"><path fill="#ffffff" stroke="#2f5597" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="12,9" d="M1.5,1.5 h1249.583 v421.853 h-1249.583 Z"/></svg></div><div id="spr7_d68490" style="left:25.5px;top:60px;"><img id="img3_d68490" src="data/img73.png" width="1221.75" height="407.25" alt="	在 x, y 互不相同的保证下，任何一个合法的奶牛子集（除了空集），都拥有唯一且确定的“最左侧点”和“最右侧点”。\
+	考虑暴力枚举所有子集，时间复杂度为 𝑂  2 𝑛   。若枚举所有上下左右边界，时间复杂度为 𝑂  𝑛 4   都会超时 TLE。\
+	满分思路：\
+	每一个可以被矩形包围的奶牛子集，都存在一个唯一的最小边界框。这个边界框由子集中最左边、最右边、最上面、最下面的四头奶牛决定。为了避免重复计算，我们	可以通过锁定最下方和最上方的奶牛来划分所有可能的子集：\
+		1. 枚举子集中最下方的奶牛 i 和最上方的奶牛 j。只要确保这两头奶牛在子集中，矩形的上下边界就确定了。\
+		2. 接下来，我们只需要计算在 i 和 j 之间，有多少种合法的左右边界组合。\
+	由于题目给定的坐标范围高达  10 9 ，但实际上我们只关心奶牛之间的相对位置。因为所有奶牛的 x 坐标和 y 坐标各不相同，我们可以将它们离散化（压缩）到 1 到 n 的范围内。并且所有奶牛已经按照 y 坐标从小到大进行了排序（即  𝑦 1 &lt; 𝑦 2 &lt;…&lt; 𝑦 𝑛 ）。计算组合数：\
+		1. 锁定子集的最下方奶牛 i 和最上方奶牛 j（必须满足 𝑖 ≤𝑗）。\
+		2. 设这两头奶牛的 x 坐标分别为  𝑥 𝑖  和  𝑥 𝑗 。为了方便，我们定义： 𝑥 max = max   𝑥 𝑖 , 𝑥 𝑗   ， 𝑥 min = min   𝑥 𝑖 , 𝑥 𝑗   。\
+		3. 左边界的选择数量：等于纵坐标在  𝑖,𝑗  范围内，且横坐标在  1, 𝑥 min   范围内的奶牛数量。公式表示为：𝐿𝑠𝑢𝑚=𝑠𝑢𝑚 1,𝑖, 𝑥 min ,𝑗 \
+		4. 右边界的选择数量：等于纵坐标在  𝑖,𝑗  范围内，且横坐标在   𝑥 max ,𝑛  范围内的奶牛数量。公式表示为：𝑅𝑠𝑢𝑚=𝑠𝑢𝑚  𝑥 max ,𝑖,𝑛,𝑗 \
+	根据乘法原理，锁定上下边界为 i 和 j 时，合法的子集数量为 𝐿𝑠𝑢𝑚 ×𝑅𝑠𝑢𝑚。\
+	为了能在 𝑂 1  时间内查询矩形区域内的奶牛数量，我们需要预处理一个二维前缀和数组  𝑃 𝑥,𝑦  表示：从网格  1,1  到  𝑥,𝑦  区域内，包含的奶牛总数。\
+ 𝑃 𝑥,𝑦 = 𝑃 𝑥−1,𝑦 + 𝑃 𝑥,𝑦−1 − 𝑃 𝑥−1,𝑦−1 +当前位置是否有牛 0或1 \
+	查询由   𝑥 1 , 𝑦 1   到   𝑥 2 , 𝑦 2   构成的矩形区域内的奶牛数量公式为：𝑠𝑢𝑚  𝑥 1 , 𝑦 1 , 𝑥 2 , 𝑦 2  = 𝑃  𝑥 2 , 𝑦 2  − 𝑃  𝑥 1 −1, 𝑦 2  − 𝑃  𝑥 2 , 𝑦 1 −1 + 𝑃  𝑥 1 −1, 𝑦 1 −1 。\
+	答案为（存在空集所以答案必须加 1）：\
+1+ 𝑖=1 𝑛  𝑗=𝑖 𝑛  𝑠𝑢𝑚 1,𝑖, min   𝑥 𝑖 , 𝑥 𝑗   ,𝑗 ×𝑠𝑢𝑚  max   𝑥 𝑖 , 𝑥 𝑗   ,𝑖,𝑛,𝑗    "/></div><div id="spr8_d68490" style="left:396.449px;top:482.004px;"><img id="img4_d68490" src="data/img74.png" width="367.5" height="219.75" alt="" style="left:-0.063px;top:0.113px;"/></div></div></div>', '{"s":[]}');})();

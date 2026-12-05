@@ -1,0 +1,10 @@
+(function(){var loadHandler=window['sl_{1C6DBA84-B020-4728-8325-C768CE9DAABC}'];loadHandler&&loadHandler(59, '<div id="spr0_e21590"><div id="spr1_e21590" class="kern slide"><img id="img4_e21590" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_e21590"><img id="img0_e21590" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_e21590" style="left:0px;top:67.075px;"><img id="img1_e21590" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_e21590" style="left:0.477px;top:722.568px;"><img id="img2_e21590" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_e21590" class="kern slide"><div id="spr6_e21590" style="left:36.754px;top:12.189px;"><div style="width:0px;"><span id="txt0_e21590" class="nokern" data-width="541.343994" style="left:11.336px;top:-19.612px;">势能线段树 区间暴力修改</span></div><div style="width:0px;"><span id="txt1_e21590" class="nokern" data-width="541.343994" style="left:9.6px;top:-21.348px;">势能线段树 区间暴力修改</span></div></div><div id="spr7_e21590" style="left:15px;top:106.5px;"><img id="img3_e21590" src="data/img213.png" width="1257" height="456.75" alt="	在标准线段树中，如果我们要对一个区间  𝐿,𝑅  加上一个值 x，我们可以直接在 𝑂 1  时间内更新该节点的区间和（即 𝑠𝑢𝑚←𝑠𝑢𝑚+ 𝑅−𝐿+1 ×𝑥），并打上懒标记（Lazy Tag）。\
+	若线段树能够通过打标记实现高效区间修改，必须满足两个条件：\
+		1. 能够快速（通常是 𝑂 1 ）处理标记对区间询问结果的影响。\
+		2. 能够快速实现标记之间的合并。\
+	然而，部分区间修改操作（如区间开方、区间取模等操作）并不满足上述两个条件。但这些修改操作通常存在一种奇妙的性质：序列中的每个元素被有效修改的次数存在一个极小的上限。\
+	对于这类问题，我们可以引入“势能”的概念来进行均摊分析。具体实现方法如下：\
+		1. 节点状态维护：在线段树的每个节点上维护特定的区间属性，用于快速判断对应区间内的元素是否都已经达到了“修改次数上限”（即继续操作也不会改变元素的值）。\
+		2. 暴力与剪枝：在进行区间修改时，不使用懒标记，而是向下暴力递归。如果途中遇到一个节点，通过其维护的区间属性发现该区间内所有元素都已达到修改上限，则直接在该节点 return（剪枝）；否则，继续向下递归到叶子节点进行单点修改，并在回溯时 pushup 更新父节点信息。\
+	通过势能分析可以证明，由于每个元素最多被暴力修改 k 次（k 为修改次数上限），每次修改的代价是 𝑂  log 𝑛  ，因此这种不带懒标记、依赖剪枝的线段树，在维护修改操作时的均摊时间复杂度为 𝑂 𝑛 log 𝑛 ×𝑘 。\
+"/></div></div></div>', '{"s":[]}');})();

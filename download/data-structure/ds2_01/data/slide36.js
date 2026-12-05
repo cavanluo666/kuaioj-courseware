@@ -1,0 +1,14 @@
+(function(){var loadHandler=window['sl_{E5D0E164-BA57-42A9-BC36-283AE0DE64C1}'];loadHandler&&loadHandler(35, '<div id="spr0_d69ac8"><div id="spr1_d69ac8" class="kern slide"><img id="img4_d69ac8" src="data/img3.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/><div id="spr3_d69ac8"><img id="img0_d69ac8" src="data/img0.png" width="1280.25" height="720" alt="" style="left:-0.094px;"/></div><div id="spr4_d69ac8" style="left:0px;top:49.954px;"><img id="img1_d69ac8" src="data/img4.jpg" width="42" height="34.5" alt="" style="left:-0.097px;top:-0.094px;"/></div><div id="spr5_d69ac8" style="left:0.477px;top:722.568px;"><img id="img2_d69ac8" src="data/img5.png" width="24.75" height="1279.5" alt="" style="left:0.082px;top:0.009px;"/></div></div><div id="spr2_d69ac8" class="kern slide"><div id="svg0_d69ac8" style="left:13.352px;top:66.088px;"><svg width="1259" height="601" viewBox="-1.5 -1.5 1259 601"><path fill="#ffffff" stroke="#2f5597" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="12,9" d="M1.5,1.5 h1252.22 v594.436 h-1252.22 Z"/></svg></div><div id="spr6_d69ac8" style="left:25.5px;top:75px;"><img id="img3_d69ac8" src="data/img81.png" width="1227.75" height="576.75" alt="	最直观的处理办法是每次操作后，都在数轴上去找一遍最大的合法区间。\
+	如果直接在长度为 m 的原数轴上做双指针扫描，单次操作时间复杂度为 O(m)，空间复杂度为 O(m)。观察到 m 的最大值为  10 9 ，不仅会导致严重的超时（TLE），还会直接爆空间（MLE）。\
+	考虑到操作次数 𝑛≤ 10 6 ，处理完所有操作后，数轴上绝大部分位置都是空的。因此我们必须将所有的操作坐标收集起来进行离散化，从而解决 MLE 的问题。\
+	但即便是离散化后，如果每次操作后都去全局跑一遍双指针，单次时间复杂度为 O(n)，总时间复杂度会退化到 𝑂  𝑛 2  ，面对  10 6  的数据依然会 TLE。\
+	满分思路：\
+	由于正向操作是不断添加标记，这会导致原本合法的空白区间不断被“切断”，使得最大长度（答案）单调递减，非常难以动态维护。正难则反，我们可以考虑运用“时光倒流”的技巧，将所有操作反过来处理：\
+	1. 逆向回推（时光倒流）：我们先把所有的标记都加在数轴上，求出最终状态的答案。然后从第 n 次操作开始，逆向回推到第 1 次操作。此时，每一次操作相当于在数轴上删除  𝑎 𝑖  个标记。随着标记被删除，合法的区间只会合并、变长，这意味着逆向处理时，答案 ans 必然是单调不减的！\
+	2. 局部更新：基于答案单调不减的性质，我们不需要每次都全局重新计算。删除某个点的标记后，只有“包含或挨着被删除点”的局部区间可能会变大。我们只需要检查这部分局部区间，尝试更新最大的 ans 即可。\
+	3. 双向链表维护非空点：为了高效地跨越完全没有标记的“空白地带”，我们可以用双向链表把所有当前还有标记的坐标串联起来。如果某个位置的标记被彻底删空，直接将其从链表中 O(1) 移除。\
+	4. 局部双指针：由于 k 的最大值只有 100 非常小，并且题目保证每次添加的标记  𝑎 𝑖 ≥1，这意味着一个合法的区间内，最多只能容纳 k 个有标记的点。当删除了  𝑥 𝑖  处的标记后，我们顺着链表从  𝑥 𝑖  最多往左跳 k 步，找到受影响的左边界起点 l。\
+	固定左端点 l 后，让右端点 r 顺着链表向右滑动（经典的滑动窗口），维护区间标记总和 ≤𝑘。每次找到极大的合法连续标记段  𝑙,𝑟  时，其能向外扩张的最大数轴长度即为： r 的后继坐标 - l 的前驱坐标 - 2。用这个距离尝试更新答案。\
+	时间复杂度：离散化去重：𝑂 𝑛 log 𝑛  。时光倒流与局部双指针：逆向处理时，每次滑动窗口最多只扫描 𝑂 𝑘  个节点，共 n 次操作，这部分复杂度为 𝑂 𝑛𝑘 。总时间复杂度为 𝑂 𝑛 log 𝑛 +𝑛𝑘 ，完全可以通过本题。\
+	空间复杂度：需要若干个长度为 n 的数组来维护离散化映射和双向链表，空间复杂度为 𝑂 𝑛 。\
+"/></div><div id="spr7_d69ac8" style="left:39.919px;"><div style="width:0px;"><span id="txt0_d69ac8" class="nokern" data-width="85.333336" style="left:11.197px;top:-16.846px;">数轴</span></div><div style="width:0px;"><span id="txt1_d69ac8" class="nokern" data-width="85.333336" style="left:9.6px;top:-18.443px;">数轴</span></div></div></div></div>', '{"s":[]}');})();
